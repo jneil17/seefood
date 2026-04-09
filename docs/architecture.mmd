@@ -1,0 +1,37 @@
+flowchart LR
+    PHONE(["User<br/>on Phone"])
+
+    subgraph APP["Databricks App"]
+        REACT["React<br/>Static Build"]
+        FASTAPI["FastAPI<br/>Backend"]
+        VERDICT(["HOTDOG<br/>or NOT HOTDOG"])
+    end
+
+    subgraph AI["Model Serving / AI Gateway"]
+        CLAUDE["Claude Sonnet 4.6<br/>Vision Model"]
+    end
+
+    subgraph STORE["Data Layer"]
+        WAREHOUSE["SQL Warehouse<br/>Inference Tables"]
+        LAKEBASE["Lakebase Postgres"]
+    end
+
+    PHONE --"snap photo"--> REACT
+    REACT --"POST /api/classify<br/>base64 image"--> FASTAPI
+    FASTAPI --"vision API call"--> CLAUDE
+    CLAUDE --"is_hotdog · confidence<br/>reasoning"--> FASTAPI
+    FASTAPI --"verdict"--> REACT
+    REACT --> VERDICT
+    FASTAPI --"INSERT<br/>classification"--> LAKEBASE
+    FASTAPI --"Statement<br/>Execution API"--> WAREHOUSE
+
+    style PHONE fill:#1c2128,stroke:#FF3621,stroke-width:2px,color:#c9d1d9
+    style VERDICT fill:#1c2128,stroke:#3fb950,stroke-width:2.5px,color:#c9d1d9
+    style APP fill:#0d1117,stroke:#FF3621,stroke-width:2.5px,color:#e6edf3
+    style AI fill:#0d1117,stroke:#FF3621,stroke-width:2.5px,color:#e6edf3
+    style STORE fill:#0d1117,stroke:#FF3621,stroke-width:2.5px,color:#e6edf3
+    style REACT fill:#1c2128,stroke:#FF6640,stroke-width:2px,color:#c9d1d9
+    style FASTAPI fill:#1c2128,stroke:#FF6640,stroke-width:2px,color:#c9d1d9
+    style CLAUDE fill:#1c2128,stroke:#FF3621,stroke-width:2px,color:#c9d1d9
+    style WAREHOUSE fill:#1c2128,stroke:#388bfd,stroke-width:2px,color:#c9d1d9
+    style LAKEBASE fill:#1c2128,stroke:#388bfd,stroke-width:2px,color:#c9d1d9

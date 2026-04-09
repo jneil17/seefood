@@ -1,0 +1,14 @@
+bundle:
+  name: not-hotdog
+
+resources:
+  apps:
+    not_hotdog:
+      name: not-hotdog
+      source_code_path: .
+      description: "Not Hotdog - Silicon Valley image classifier on Databricks"
+
+targets:
+  dev:
+    workspace:
+      host: ${DATABRICKS_HOST}

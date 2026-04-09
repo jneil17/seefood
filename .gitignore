@@ -1,0 +1,27 @@
+node_modules/
+.env
+.env.local
+frontend/dist/
+.DS_Store
+*.log
+npm-debug.log*
+.idea/
+.vscode/
+*.swp
+*.swo
+.venv/
+__pycache__/
+
+# Databricks internal
+.databricks/
+
+# Claude Code config (not part of the app)
+.claude/
+CLAUDE.md
+TASK.md
+PROGRESS.MD
+
+# Root npm files — backend is Python; frontend build is pre-committed
+package.json
+package-lock.json
+.npmrc
